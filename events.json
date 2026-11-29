@@ -1,1 +1,66 @@
-{"schema":1,"updated":null,"events":[]}
+{
+ "schema": 1,
+ "updated": "2026-11-29T20:03:42+04:00",
+ "events": [
+  {
+   "id": "ev-1795967806483-0",
+   "role": "writer",
+   "task": "كتابة السيناريو",
+   "start": "2026-11-29T15:56:46+00:00",
+   "end": "2026-11-29T15:57:14+00:00",
+   "status": "done",
+   "output_summary": "draft ready",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1795967834736-1",
+   "role": "proofreader",
+   "task": "مراجعة النص والتشكيل",
+   "start": "2026-11-29T15:57:14+00:00",
+   "end": "2026-11-29T15:57:14+00:00",
+   "status": "done",
+   "output_summary": "0 errors",
+   "reviewer": {
+    "role": "proofreader",
+    "verdict": "approved",
+    "note": ""
+   },
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1795967834738-2",
+   "role": "proofreader",
+   "task": "مراجعة النص والتشكيل",
+   "start": "2026-11-29T15:57:14+00:00",
+   "end": "2026-11-29T15:58:19+00:00",
+   "status": "done",
+   "output_summary": "approved",
+   "reviewer": {
+    "role": "proofreader",
+    "verdict": "approved",
+    "note": "Missing shadda on lam in \"للَّهِ\" across scenes 3,4,5 (tts_text shows \"للهِ\").; Vocative \"بَطَلُ\" in scene 3 lacks tanween (should be \"بَطَلٌ\" or definite \"الْب"
+   },
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1795967899604-3",
+   "role": "hr",
+   "task": "حساب تقييم الفريق",
+   "start": "2026-11-29T15:58:19+00:00",
+   "end": "2026-11-29T15:58:19+00:00",
+   "status": "done",
+   "output_summary": "3 roles, 0 warnings",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": "no warnings",
+   "message": null
+  }
+ ]
+}
