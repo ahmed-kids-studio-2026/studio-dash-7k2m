@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-01T09:32:15+04:00",
+ "updated": "2026-12-01T09:33:00+04:00",
  "events": [
   {
    "id": "ev-1796103135567-0",
@@ -10,6 +10,19 @@
    "end": "2026-12-01T05:32:15+00:00",
    "status": "rejected",
    "output_summary": "",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796103137065-1",
+   "role": "animation",
+   "task": "التحريك",
+   "start": "2026-12-01T05:32:17+00:00",
+   "end": "2026-12-01T05:33:00+00:00",
+   "status": "done",
+   "output_summary": "/tmp/tmp4helc76w/scene1.mp4 44s",
    "reviewer": null,
    "rework_of": null,
    "hr_note": null,
