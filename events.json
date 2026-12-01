@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-01T09:33:00+04:00",
+ "updated": "2026-12-01T09:33:08+04:00",
  "events": [
   {
    "id": "ev-1796103135567-0",
@@ -24,6 +24,23 @@
    "status": "done",
    "output_summary": "/tmp/tmp4helc76w/scene1.mp4 44s",
    "reviewer": null,
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796103182570-2",
+   "role": "qa",
+   "task": "فحص الجودة",
+   "start": "2026-12-01T05:33:02+00:00",
+   "end": "2026-12-01T05:33:08+00:00",
+   "status": "done",
+   "output_summary": "ok",
+   "reviewer": {
+    "role": "proofreader",
+    "verdict": "approved",
+    "note": ""
+   },
    "rework_of": null,
    "hr_note": null,
    "message": null
