@@ -1,79 +1,81 @@
 {
  "schema": 1,
- "updated": "2026-11-29T20:03:48+04:00",
+ "updated": "2026-12-01T09:32:15+04:00",
  "events": [
   {
-   "id": "ev-1795967806483-0",
+   "id": "ev-1796103135567-0",
+   "role": "qa",
+   "task": "فحص الجودة",
+   "start": "2026-12-01T05:32:15+00:00",
+   "end": "2026-12-01T05:32:15+00:00",
+   "status": "rejected",
+   "output_summary": "",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  }
+ ],
+ "roles": [
+  {
    "role": "writer",
-   "task": "كتابة السيناريو",
-   "start": "2026-11-29T15:56:46+00:00",
-   "end": "2026-11-29T15:57:14+00:00",
-   "status": "done",
-   "output_summary": "draft ready",
-   "reviewer": null,
-   "rework_of": null,
-   "hr_note": null,
-   "message": null
+   "label": "writer",
+   "status": "partial",
+   "detail": "code done; needs model keys (llm.py); 2 revisions then escalate"
   },
   {
-   "id": "ev-1795967834736-1",
    "role": "proofreader",
-   "task": "مراجعة النص والتشكيل",
-   "start": "2026-11-29T15:57:14+00:00",
-   "end": "2026-11-29T15:57:14+00:00",
-   "status": "done",
-   "output_summary": "0 errors",
-   "reviewer": {
-    "role": "proofreader",
-    "verdict": "approved",
-    "note": ""
-   },
-   "rework_of": null,
-   "hr_note": null,
-   "message": null
+   "label": "reviewer: Arabic proofreader + Islamic checker (content checks, never a ruling)",
+   "status": "implemented",
+   "detail": "code validators + different-model review inside writer"
   },
   {
-   "id": "ev-1795967834738-2",
-   "role": "proofreader",
-   "task": "مراجعة النص والتشكيل",
-   "start": "2026-11-29T15:57:14+00:00",
-   "end": "2026-11-29T15:58:19+00:00",
-   "status": "done",
-   "output_summary": "approved",
-   "reviewer": {
-    "role": "proofreader",
-    "verdict": "approved",
-    "note": "Missing shadda on lam in \"للَّهِ\" across scenes 3,4,5 (tts_text shows \"للهِ\").; Vocative \"بَطَلُ\" in scene 3 lacks tanween (should be \"بَطَلٌ\" or definite \"الْب"
-   },
-   "rework_of": null,
-   "hr_note": null,
-   "message": null
+   "role": "voice",
+   "label": "voice",
+   "status": "partial",
+   "detail": "locked voices; children run as a job on the GitHub runner, narrator via Gemini TTS"
   },
   {
-   "id": "ev-1795967899604-3",
+   "role": "character",
+   "label": "character / image (3D)",
+   "status": "partial",
+   "detail": "procedural Blender toon character, crude; no girl or kids' likeness in 3D"
+  },
+  {
+   "role": "animation",
+   "label": "animation",
+   "status": "implemented",
+   "detail": "two backends: real-frame bank (kids footage), 3D toon; limits: 24 fps source, 66/26 distinct frames"
+  },
+  {
+   "role": "qa",
+   "label": "QA",
+   "status": "implemented",
+   "detail": "structural + face/sync/camera/seam/headwear checks; 3D gets motion-sync only"
+  },
+  {
+   "role": "assembly",
+   "label": "editor",
+   "status": "partial",
+   "detail": "ffmpeg cards + clips + subtitles; no transitions, no music"
+  },
+  {
    "role": "hr",
-   "task": "حساب تقييم الفريق",
-   "start": "2026-11-29T15:58:19+00:00",
-   "end": "2026-11-29T15:58:19+00:00",
-   "status": "done",
-   "output_summary": "3 roles, 0 warnings",
-   "reviewer": null,
-   "rework_of": null,
-   "hr_note": "no warnings",
-   "message": null
+   "label": "HR",
+   "status": "implemented",
+   "detail": "stats and warnings from events"
   },
   {
-   "id": "ev-1795968228776-0",
-   "role": "hr",
-   "task": "حساب تقييم الفريق",
-   "start": "2026-11-29T16:03:48+00:00",
-   "end": "2026-11-29T16:03:48+00:00",
-   "status": "done",
-   "output_summary": "3 roles, 0 warnings",
-   "reviewer": null,
-   "rework_of": null,
-   "hr_note": "no warnings",
-   "message": null
+   "role": "sender",
+   "label": "sender",
+   "status": "stub",
+   "detail": "stages for approval only; publishing intentionally not implemented"
+  },
+  {
+   "role": "director",
+   "label": "director",
+   "status": "none",
+   "detail": "no code; the pipeline function plays this part"
   }
  ]
 }
