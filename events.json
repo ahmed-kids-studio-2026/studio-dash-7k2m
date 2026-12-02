@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-02T22:38:57+04:00",
+ "updated": "2026-12-02T22:39:08+04:00",
  "events": [
   {
    "id": "ev-1795967806483-0",
@@ -59,7 +59,7 @@
    "output_summary": "3 roles, 0 warnings",
    "reviewer": null,
    "rework_of": null,
-   "hr_note": "qa: rejection_rate (6/13 rejected)",
+   "hr_note": "qa: rejection_rate (7/14 rejected)",
    "message": null
   },
   {
@@ -72,7 +72,7 @@
    "output_summary": "3 roles, 0 warnings",
    "reviewer": null,
    "rework_of": null,
-   "hr_note": "qa: rejection_rate (6/13 rejected)",
+   "hr_note": "qa: rejection_rate (7/14 rejected)",
    "message": null
   },
   {
@@ -446,7 +446,7 @@
    "output_summary": "7 roles, 1 warnings",
    "reviewer": null,
    "rework_of": null,
-   "hr_note": "qa: rejection_rate (6/13 rejected)",
+   "hr_note": "qa: rejection_rate (7/14 rejected)",
    "message": null
   },
   {
@@ -569,6 +569,19 @@
    "end": "2026-12-02T18:38:57+00:00",
    "status": "rejected",
    "output_summary": "4 subtitle events, 2 errors, 0 warnings",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796236748616-0",
+   "role": "qa",
+   "task": "فحص الجودة",
+   "start": "2026-12-02T18:39:08+00:00",
+   "end": "2026-12-02T18:39:08+00:00",
+   "status": "rejected",
+   "output_summary": "6 subtitle events, 1 errors, 0 warnings",
    "reviewer": null,
    "rework_of": null,
    "hr_note": null,
