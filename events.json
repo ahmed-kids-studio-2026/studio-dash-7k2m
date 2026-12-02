@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-02T22:38:32+04:00",
+ "updated": "2026-12-02T22:38:48+04:00",
  "events": [
   {
    "id": "ev-1795967806483-0",
@@ -59,7 +59,7 @@
    "output_summary": "3 roles, 0 warnings",
    "reviewer": null,
    "rework_of": null,
-   "hr_note": "qa: rejection_rate (5/11 rejected)",
+   "hr_note": "qa: rejection_rate (5/12 rejected)",
    "message": null
   },
   {
@@ -72,7 +72,7 @@
    "output_summary": "3 roles, 0 warnings",
    "reviewer": null,
    "rework_of": null,
-   "hr_note": "qa: rejection_rate (5/11 rejected)",
+   "hr_note": "qa: rejection_rate (5/12 rejected)",
    "message": null
   },
   {
@@ -446,7 +446,7 @@
    "output_summary": "7 roles, 1 warnings",
    "reviewer": null,
    "rework_of": null,
-   "hr_note": "qa: rejection_rate (5/11 rejected)",
+   "hr_note": "qa: rejection_rate (5/12 rejected)",
    "message": null
   },
   {
@@ -527,6 +527,23 @@
    "status": "done",
    "output_summary": "/tmp/ep_out/clips/scene1.mp4 reused",
    "reviewer": null,
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796236714287-1",
+   "role": "qa",
+   "task": "فحص الجودة",
+   "start": "2026-12-02T18:38:34+00:00",
+   "end": "2026-12-02T18:38:48+00:00",
+   "status": "done",
+   "output_summary": "ok",
+   "reviewer": {
+    "role": "proofreader",
+    "verdict": "approved",
+    "note": ""
+   },
    "rework_of": null,
    "hr_note": null,
    "message": null
