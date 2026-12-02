@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-02T22:38:16+04:00",
+ "updated": "2026-12-02T22:38:32+04:00",
  "events": [
   {
    "id": "ev-1795967806483-0",
@@ -501,6 +501,32 @@
     "verdict": "approved",
     "note": ""
    },
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796236698322-2",
+   "role": "animation",
+   "task": "التحريك",
+   "start": "2026-12-02T18:38:18+00:00",
+   "end": null,
+   "status": "running",
+   "output_summary": "",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796236712771-0",
+   "role": "animation",
+   "task": "التحريك",
+   "start": "2026-12-02T18:38:32+00:00",
+   "end": "2026-12-02T18:38:32+00:00",
+   "status": "done",
+   "output_summary": "/tmp/ep_out/clips/scene1.mp4 reused",
+   "reviewer": null,
    "rework_of": null,
    "hr_note": null,
    "message": null
