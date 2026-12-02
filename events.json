@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "updated": "2026-12-02T22:39:23+04:00",
+ "updated": "2026-12-02T22:39:53+04:00",
  "events": [
   {
    "id": "ev-1795967806483-0",
@@ -595,6 +595,19 @@
    "end": "2026-12-02T18:39:23+00:00",
    "status": "done",
    "output_summary": "7 subtitle events, 0 errors, 0 warnings",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796236793987-1",
+   "role": "sender",
+   "task": "الإرسال",
+   "start": "2026-12-02T18:39:53+00:00",
+   "end": "2026-12-02T18:39:53+00:00",
+   "status": "waiting_approval",
+   "output_summary": "staged, waiting for Ahmed",
    "reviewer": null,
    "rework_of": null,
    "hr_note": null,
