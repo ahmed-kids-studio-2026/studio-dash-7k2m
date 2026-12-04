@@ -280,9 +280,11 @@ function renderCompany(){
 // hook company rendering + animation into the main loop
 const _apply0=apply;apply=function(){_apply0();renderCompany()};
 let _last2=performance.now();
-function tick(){const n=performance.now();stepCompany(Math.min(.05,(n-_last2)/1000));_last2=n;requestAnimationFrame(tick)}
-initCompany();
-const _load0=load;load=async function(){await _load0();if(!CM.length||CM.length!==CD().length)initCompany();renderCompany()};
+let _synced=-1;
+function tick(){const n=performance.now();
+ if(LOG.departments&&CM.length!==LOG.departments.length)initCompany();
+ if(LOG.updated&&LOG.updated!==_synced){_synced=LOG.updated;renderCompany()}
+ stepCompany(Math.min(.05,(n-_last2)/1000));_last2=n;requestAnimationFrame(tick)}
 tick();
 
 </script>
