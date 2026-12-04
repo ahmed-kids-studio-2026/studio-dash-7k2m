@@ -50,6 +50,7 @@ footer{padding:12px;font-size:12px;color:#b9aee6;text-align:center}
 <button data-t="depts">الأقسام</button>
 <button data-t="gm">ملخص المدير العام</button>
 <button data-t="meet">الاجتماع اليومي</button>
+<button data-t="meetlib">مكتبة الاجتماعات</button>
 <button data-t="board">لوحة المهام</button>
 <button data-t="audit">سجل التدقيق</button>
 </nav>
@@ -58,8 +59,8 @@ footer{padding:12px;font-size:12px;color:#b9aee6;text-align:center}
 <section id="t-company">
 <div class="grid">
 <div>
-<div class="scroll"><div class="stage" id="stage2"><canvas id="cv2" width="480" height="300"></canvas></div></div>
-<div class="tools"><span><span class="tag run">قسم شغال</span> <span class="tag idle">واقف</span> <span class="tag wait">لسه متبنيش</span></span></div>
+<div class="scroll"><div class="stage" id="stage2"><canvas id="cv2" width="480" height="340"></canvas></div></div>
+<div class="tools"><span><span class="tag run">قسم شغال</span> <span class="tag idle">واقف</span> <span class="tag wait">لسه متبنيش</span> <span class="tag" style="background:#0ea5e9">في اجتماع</span></span></div>
 </div>
 <div><div class="box" id="cinfo"><h2>اضغط على قسم</h2><p style="font-size:14px;color:#b9aee6">المدير بيتحرك لما قسمه بيشتغل فعلًا (من السجل). الواقف بيقف أو يروح يعمل شاي.</p></div></div>
 </div>
@@ -83,6 +84,7 @@ footer{padding:12px;font-size:12px;color:#b9aee6;text-align:center}
 </div>
 </section>
 <section id="t-meet" class="hide"><div class="box"><h2>الاجتماع اليومي</h2><div id="meet"></div></div></section>
+<section id="t-meetlib" class="hide"><div class="box"><h2>مكتبة الاجتماعات</h2><p style="font-size:13px;color:#b9aee6">كل اجتماع مسجل بتاريخه وملخصه (من السجل). الاجتماع الطارئ بينادى عليه من GitHub Action في الريبو أو من بوت المدير العام — الصفحة بتعرض بس.</p><div id="meetlib"></div></div></section>
 <section id="t-board" class="hide"><div class="cols" id="board"></div></section>
 <section id="t-audit" class="hide"><div class="box log"><h2>سجل التدقيق</h2><div id="log"></div></div></section>
 </main>
@@ -195,7 +197,7 @@ cv.addEventListener('click',ev=>{const b=cv.getBoundingClientRect(),x=(ev.client
  if(y>8&&y<58&&x>8&&x<470){selRoom='dir';sel=null;showRoom('dir');return}
  for(const r of R){const p=RR[r.id];if(x>=p.x&&x<=p.x+RW&&y>=p.y&&y<=p.y+RH){selRoom=r.id;sel=null;showRoom(r.id);return}}});
 document.getElementById('spd').onclick=function(){speed=speed===1?2:speed===2?4:1;this.textContent='سرعة ×'+speed};
-document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));['company','office','depts','gm','meet','board','audit'].forEach(t=>document.getElementById('t-'+t).classList.toggle('hide',t!==b.dataset.t))});
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));['company','office','depts','gm','meet','meetlib','board','audit'].forEach(t=>document.getElementById('t-'+t).classList.toggle('hide',t!==b.dataset.t))});
 // load log (same folder). ?src=file only for local tests of the schema.
 const q=new URLSearchParams(location.search).get('src');if(q&&/^[\w.\-]+\.json$/.test(q))srcName=q;
 async function load(){try{const r=await fetch(srcName+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;LOG=await r.json();if(!Array.isArray(LOG.events))LOG.events=[]}catch(e){LOG={events:[]}}
@@ -205,59 +207,109 @@ load();setInterval(load,10000);
 
 // ===== company floor (schema 2) =====
 const CD=()=> (LOG.departments||[]);
+const MEETS=()=> (LOG.meetings||[]);
 const cvs2=document.getElementById('cv2');
 const g2=cvs2.getContext('2d');
-const W2=480,H2=300,RX2=[8,167,326],RY2=[8,100,192],RW2=146,RH2=80;
+const W2=480,H2=340,RX2=[8,167,326],RY2=[8,90,172],RW2=146,RH2=74;
+const CONF={x:8,y:254,w:370,h:78},TEA={x:386,y:254,w:86,h:78};
+const HAIRS=['#3b2314','#222','#6b3b1a','#7a4a21','#2b1b12','#4a2c17','#5a3a1a','#1a1a2e','#442222'];
 let CM=[],ctime=0,selD=null;
+const chairPos=i=>{const cx=CONF.x+CONF.w/2-10,ty=CONF.y+32;return i<5?{x:cx-56+i*28,y:ty+2}:{x:cx-42+(i-5)*28,y:ty+34}};
+function activeMeet(){for(const m of MEETS()){if(m.status==='active'&&!stale){const t0=ts(m.date),dur=(m.duration_min||15)*60000;if(!isNaN(t0)&&Date.now()<t0+dur)return m}}return null}
 function initCompany(){
  CM=CD().map((d,i)=>{const rx=RX2[i%3],ry=RY2[(i/3)|0];
-  return{d,rx,ry,px:rx+RW2/2,py:ry+48,mode:'stand',mt:1+Math.random()*3,dir:1,tea:false,bub:0};});
+  return{d,rx,ry,px:rx+RW2/2,py:ry+44,mode:'stand',mt:1+Math.random()*3,dir:1,bub:0,run:false,hair:HAIRS[i%9],chair:i};});
 }
 function r2(x,y,w,h,c){g2.fillStyle=c;g2.fillRect(Math.round(x),Math.round(y),w,h)}
 function floor2(x,y,w,h,a,b){for(let i=0;i<w;i+=8)for(let j=0;j<h;j+=8)r2(x+i,y+j,8,8,((i+j)/8)%2?a:b)}
 function cdesk(x,y,on,blink){r2(x-14,y+14,28,7,'#92400e');r2(x-14,y+21,3,5,'#6b2f0a');r2(x+11,y+21,3,5,'#6b2f0a');
- r2(x-6,y+6,12,9,'#111');r2(x-5,y+7,10,6,on?(blink?'#7dd3fc':'#38bdf8'):'#334155');r2(x-1,y+15,2,2,'#111')}
+ r2(x-6,y+6,12,9,'#111');r2(x-5,y+7,10,6,on?(blink?'#7dd3fc':'#38bdf8'):'#334155');r2(x-1,y+15,2,2,'#111');
+ r2(x-3,y+20,2,2,'#475569')}
+function croom(d,rx,ry){
+ floor2(rx,ry,RW2,RH2,'#2a2150','#322759');
+ r2(rx,ry,RW2,14,d.color);r2(rx,ry+14,RW2,2,'#00000055');
+ g2.strokeStyle='#0d0a1f';g2.lineWidth=2;g2.strokeRect(rx+1,ry+1,RW2-2,RH2-2);
+ g2.fillStyle='#fff';g2.font='bold 10px Tahoma';g2.textAlign='center';g2.fillText(d.name,rx+RW2/2,ry+11);
+ floor2(rx+40,ry+56,66,12,'#3d2a5c','#443066');
+ cdesk(rx+32,ry+28,d.activity==='running'&&!stale,Math.floor(ctime*3)%2);
+ cdesk(rx+RW2-32,ry+28,d.activity==='running'&&!stale,!Math.floor(ctime*3)%2);
+ r2(rx+8,ry+RH2-16,5,8,'#16a34a');r2(rx+9,ry+RH2-9,3,6,'#92400e');
+ r2(rx+RW2-13,ry+RH2-15,4,7,'#15803d');r2(rx+RW2-12,ry+RH2-9,2,5,'#92400e')}
 function cperson(m){const x=Math.round(m.px),y=Math.round(m.py);
- const stc=m.d.activity==='running'?'#4ade80':'#a3a3a3';
- r2(x-4,y-14,9,4,'#3b2314');r2(x-4,y-11,9,7,'#f2c9a0');r2(x-2,y-9,1,1,'#222');r2(x+2,y-9,1,1,'#222');
- r2(x-5,y-4,11,8,m.d.color);r2(x-4,y+4,3,5,'#1e1b4b');r2(x+1,y+4,3,5,'#1e1b4b');
- if(m.mode==='work'&&Math.floor(ctime*6)%2)r2(x-6,y-1,2,2,'#f2c9a0');
+ const stc=m.d.activity==='running'&&!stale?'#4ade80':(m.mode==='sit'||m.mode==='tomeet')?'#0ea5e9':'#a3a3a3';
+ r2(x-4,y-14,9,4,m.hair);r2(x-4,y-11,9,7,'#f2c9a0');r2(x-2,y-9,1,1,'#222');r2(x+2,y-9,1,1,'#222');
+ r2(x-5,y-4,11,8,m.d.color);
+ if(m.mode!=='sit'){r2(x-4,y+4,3,5,'#1e1b4b');r2(x+1,y+4,3,5,'#1e1b4b')}
+ if((m.mode==='work'||m.run)&&Math.floor(ctime*6)%2)r2(x-6,y-1,2,2,'#f2c9a0');
  r2(x-2,y-19,5,4,stc);r2(x-2,y-19,5,1,'#fff6')}
 function tea(x,y){r2(x-6,y-8,12,10,'#6b2f0a');r2(x-4,y-12,8,5,'#e5e7eb');r2(x+4,y-11,3,3,'#e5e7eb')}
+function drawConf(){
+ const{x,y,w,h}=CONF;
+ floor2(x,y,w,h,'#2e2456','#372a64');
+ r2(x,y,w,14,'#0ea5e9');r2(x,y+14,w,2,'#00000055');
+ g2.strokeStyle='#0d0a1f';g2.lineWidth=2;g2.strokeRect(x+1,y+1,w-2,h-2);
+ g2.fillStyle='#fff';g2.font='bold 10px Tahoma';g2.textAlign='center';g2.fillText('قاعة الاجتماعات',x+w/2,y+11);
+ r2(x+6,y+20,12,52,'#6b2f0a');
+ for(let i=0;i<4;i++)r2(x+8,y+24+i*12,8,8,['#a855f7','#22c55e','#eab308','#f97316'][i%4]);
+ const cx=x+w/2-10,ty=y+32;
+ r2(cx-72,ty+6,144,18,'#92400e');r2(cx-72,ty+6,144,3,'#b45309');
+ r2(cx-66,ty+24,6,8,'#6b2f0a');r2(cx+60,ty+24,6,8,'#6b2f0a');
+ for(let i=0;i<9;i++){const c=chairPos(i);r2(c.x-4,c.y-6,9,6,'#475569');r2(c.x-4,c.y,9,2,'#334155')}
+ const am=activeMeet();
+ if(am){for(let i=0;i<5;i++)r2(cx-56+i*28,ty+9,8,10,'#f8fafc');
+  g2.fillStyle='#7c2d12';g2.font='bold 9px Tahoma';g2.textAlign='center';
+  g2.fillText(am.emergency?'⚠ اجتماع طارئ':'اجتماع شغال',cx,y+26)}
+ g2.beginPath();g2.arc(x+w-24,y+32,7,0,7);g2.fillStyle='#f8fafc';g2.fill();g2.strokeStyle='#333';g2.lineWidth=1;g2.stroke();
+ r2(x+w-25,y+27,1,5,'#333');r2(x+w-24,y+31,4,1,'#333')}
+function drawTea(){
+ const{x,y,w,h}=TEA;
+ floor2(x,y,w,h,'#2a2150','#322759');
+ r2(x,y,w,14,'#f59e0b');g2.strokeStyle='#0d0a1f';g2.lineWidth=2;g2.strokeRect(x+1,y+1,w-2,h-2);
+ g2.fillStyle='#fff';g2.font='bold 9px Tahoma';g2.textAlign='center';g2.fillText('ركن الشاي',x+w/2,y+11);
+ r2(x+8,y+32,w-16,6,'#92400e');
+ r2(x+12,y+24,6,8,'#e5e7eb');r2(x+22,y+26,5,6,'#f87171');r2(x+31,y+25,6,7,'#60a5fa');
+ tea(x+w/2,y+h-14)}
 function drawCompany(){
  r2(0,0,W2,H2,'#14102a');
  CD().forEach((d,i)=>{const rx=RX2[i%3],ry=RY2[(i/3)|0];
-  if(d.built){floor2(rx,ry,RW2,RH2,'#2a2150','#322759');r2(rx,ry,RW2,14,d.color);}
-  else{g2.strokeStyle='#3d3270';g2.setLineDash([4,3]);g2.strokeRect(rx+1,ry+1,RW2-2,RH2-2);g2.setLineDash([]);
-   g2.fillStyle='#6d6488';g2.font='9px Tahoma';g2.textAlign='center';g2.fillText('قريبًا',rx+RW2/2,ry+RH2/2+12);}
-  g2.fillStyle='#fff';g2.font='bold 10px Tahoma';g2.textAlign='center';g2.fillText(d.name,rx+RW2/2,ry+11);
+  if(d.built)croom(d,rx,ry);
+  else{floor2(rx,ry,RW2,RH2,'#231c46','#282052');
+   g2.strokeStyle='#6d4fd6';g2.setLineDash([4,3]);g2.strokeRect(rx+1,ry+1,RW2-2,RH2-2);g2.setLineDash([]);
+   g2.fillStyle=d.color;g2.globalAlpha=.35;g2.fillRect(rx,ry,RW2,14);g2.globalAlpha=1;
+   g2.fillStyle='#fff';g2.font='bold 10px Tahoma';g2.textAlign='center';g2.fillText(d.name,rx+RW2/2,ry+11);
+   g2.fillStyle='#b9aee6';g2.font='9px Tahoma';g2.fillText('قريبًا',rx+RW2/2,ry+RH2/2+8)}
   if(selD===d.id){g2.strokeStyle='#ffcb2f';g2.lineWidth=2;g2.strokeRect(rx+1,ry+1,RW2-2,RH2-2)}});
- r2(8,282,464,14,'#241d45');g2.fillStyle='#b9aee6';g2.font='9px Tahoma';g2.textAlign='left';g2.fillText('ركن الشاي',12,292);
- tea(60,292);
- CM.forEach(m=>{if(!m.d.built)return;
-  if(m.mode==='work')cdesk(m.rx+RW2/2,m.ry+40,true,Math.floor(ctime*3)%2);
+ drawConf();drawTea();
+ [...CM].sort((a,b)=>a.py-b.py).forEach(m=>{if(!m.d.built)return;
   cperson(m);
-  if(m.bub>0){const t=m.mode==='work'?(m.d.last_result||'').slice(0,40):'☕';
-   g2.fillStyle='#fffdf0';g2.strokeStyle='#333';const bw=Math.max(30,t.length*5);
+  if(m.bub>0){const am=activeMeet();
+   const t=m.mode==='sit'?('🗣 '+((am&&am.topic)||'')).slice(0,32):m.mode==='work'?(m.d.last_result||'').slice(0,40):'☕';
+   if(!t)return;
+   g2.fillStyle='#fffdf0';g2.strokeStyle='#333';const bw=Math.max(30,t.length*5.2);
    const bx=Math.min(Math.max(m.px-bw/2,4),W2-bw-4);
    g2.fillRect(bx,m.py-40,bw,14);g2.strokeRect(bx,m.py-40,bw,14);
-   g2.fillStyle='#222';g2.font='8px Tahoma';g2.textAlign='center';g2.fillText(t,bx+bw/2,m.py-30);}});
+   g2.fillStyle='#222';g2.font='8px Tahoma';g2.textAlign='center';g2.fillText(t,bx+bw/2,m.py-30)}});
 }
 function stepCompany(dt){ctime+=dt;
+ const am=activeMeet();
  CM.forEach(m=>{if(!m.d.built)return;
   const running=m.d.activity==='running'&&!stale;
-  if(running&&m.mode!=='work'){m.mode='work';m.mt=2}
-  if(!running&&m.mode==='work'){m.mode='stand';m.mt=2}
+  if(am)m.mode=(m.mode==='sit'||m.mode==='tomeet')?m.mode:'tomeet';
+  else if(m.mode==='sit'||m.mode==='tomeet'){m.mode='stand';m.mt=1}
+  else if(running&&m.mode!=='work'){m.mode='work';m.mt=2}
+  else if(!running&&m.mode==='work'){m.mode='stand';m.mt=2}
   m.mt-=dt;
-  if(m.mode==='work'){ // pace between desk and door
-   m.px+=m.dir*22*dt;
+  if(m.mode==='tomeet'){const c=chairPos(m.chair),dx=c.x-m.px,dy=c.y-m.py,dl=Math.hypot(dx,dy);
+   const sp=am&&am.emergency?85:36;m.run=!!(am&&am.emergency);
+   if(dl>3){m.px+=dx/dl*sp*dt;m.py+=dy/dl*sp*dt}else{m.mode='sit';m.run=false;m.bub=0;m.mt=2+Math.random()*3}}
+  else if(m.mode==='sit'){if(m.mt<=0){m.mt=4+Math.random()*4;m.bub=2.5}m.bub=Math.max(0,m.bub-dt)}
+  else if(m.mode==='work'){m.px+=m.dir*22*dt;
    const lo=m.rx+20,hi=m.rx+RW2-20;
    if(m.px>hi){m.px=hi;m.dir=-1}if(m.px<lo){m.px=lo;m.dir=1}
    m.bub=Math.max(0,m.bub-dt);if(m.mt<=0){m.mt=2+Math.random()*2;m.bub=2.5}}
-  else if(m.mode==='stand'){m.px+= (m.rx+RW2/2-m.px)*dt*2;
-   if(m.mt<=0){if(Math.random()<.5){m.mode='tea';m.tx=60+Math.random()*380;m.ty=288}else{m.mt=2+Math.random()*3}}}
-  else if(m.mode==='tea'){
-   const dx=m.tx-m.px,dy=m.ty-m.py,dl=Math.hypot(dx,dy);
+  else if(m.mode==='stand'){m.px+=(m.rx+RW2/2-m.px)*dt*2;
+   if(m.mt<=0){if(Math.random()<.5){m.mode='tea';m.tx=TEA.x+14+Math.random()*(TEA.w-28);m.ty=TEA.y+TEA.h-10}else{m.mt=2+Math.random()*3}}}
+  else if(m.mode==='tea'){const dx=m.tx-m.px,dy=m.ty-m.py,dl=Math.hypot(dx,dy);
    if(dl>3){m.px+=dx/dl*30*dt;m.py+=dy/dl*30*dt}
    else{m.bub=2;m.mt-=dt*2;if(m.mt<=-3){m.mode='stand';m.mt=3+Math.random()*3;m.bub=0}}}});
  drawCompany()}
@@ -268,6 +320,7 @@ function showDept(id){selD=id;const d=CD().find(x=>x.id===id);if(!d)return;
  +'<div class="card" style="margin-top:8px"><b>المدير:</b> '+esc(d.manager)+'<br><b>الفريق:</b> '+d.staff_count+'<br><b>الحالة:</b> '+esc(d.status_note||'')+'</div>'
  +'<div class="card"><b>آخر نتيجة:</b> '+esc(d.last_result||'لا يوجد')+(d.last_event?'<br><small>'+esc(fmt(d.last_event)):'')+'</small></div>'}
 cvs2.addEventListener('click',ev=>{const b=cvs2.getBoundingClientRect(),x=(ev.clientX-b.left)/b.width*W2,y=(ev.clientY-b.top)/b.height*H2;
+ if(x>=CONF.x&&x<=CONF.x+CONF.w&&y>=CONF.y&&y<=CONF.y+CONF.h){document.querySelector('[data-t="meetlib"]').click();return}
  CD().forEach((d,i)=>{const rx=RX2[i%3],ry=RY2[(i/3)|0];if(x>=rx&&x<=rx+RW2&&y>=ry&&y<=ry+RH2)showDept(d.id)})});
 function renderCompany(){
  const ds=CD();
@@ -275,16 +328,16 @@ function renderCompany(){
  const gm=LOG.gm||{text:'لا يوجد ملخص.'};
  document.getElementById('gmsum').innerHTML='<div class="card">'+esc(gm.text||'').replace(/\n/g,'<br>')+'</div>';
  const acts=ds.filter(d=>d.last_event).sort((a,b)=>(b.last_event||'').localeCompare(a.last_event||''));
- document.getElementById('actlog').innerHTML=(acts.map(d=>'<div><small>'+fmt(d.last_event)+'</small><b>'+esc(d.name)+':</b> '+esc(d.last_result)+'</div>').join('')||'<div style="color:#b9aee6">لا نشاط مسجل.</div>');
+ document.getElementById('actlog').innerHTML=(acts.map(d=>'<div><small>'+fmt(d.last_event)+'</small><b>'+esc(d.name)+':</b> '+esc(d.last_result||'')+'</div>').join(''))||'<div style="color:#b9aee6">مفيش نشاط مسجل.</div>';
+ const ms=MEETS().slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ document.getElementById('meetlib').innerHTML=ms.length?ms.map(m=>'<div class="card"><b>'+esc(m.topic||'اجتماع')+'</b> '+(m.status==='active'?'<span class="tag run">شغال دلوقتي</span>':'<span class="tag done">خلّص</span>')+(m.emergency?' <span class="tag err">طارئ</span>':'')+'<br><small>'+esc(m.date?new Date(m.date).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'}):'')+'</small><br>'+esc(m.summary||'')+'</div>').join(''):'<div style="color:#b9aee6">مفيش اجتماعات مسجلة لسه.</div>';
 }
-// hook company rendering + animation into the main loop
-const _apply0=apply;apply=function(){_apply0();renderCompany()};
-let _last2=performance.now();
 let _synced=-1;
 function tick(){const n=performance.now();
  if(LOG.departments&&CM.length!==LOG.departments.length)initCompany();
  if(LOG.updated&&LOG.updated!==_synced){_synced=LOG.updated;renderCompany()}
  stepCompany(Math.min(.05,(n-_last2)/1000));_last2=n;requestAnimationFrame(tick)}
+let _last2=performance.now();
 tick();
 
 </script>

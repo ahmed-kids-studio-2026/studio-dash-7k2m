@@ -1,0 +1,876 @@
+{
+ "schema": 2,
+ "updated": "2026-12-04T06:41:21+00:00",
+ "gm": {
+  "when": "2026-11-28",
+  "text": "آخر ملخص محفوظ يوم 2026-11-28:\nتم: بوت المدير العام شغال 24 ساعة على Cloudflare ومبقاش معتمد على الـ sandbox.؛ ستوديو الفيديو بقى يشتغل من الفكرة للفيديو: سيناريو، فحص تلقائي، ترجمة مكتوبة، ورندر. بس لسه محتاج قارئ عربي وعالم يراجعوا قبل أي نشر.؛ اتحل مشكلة وضوح الكلام على الفيديو (لون الخط بيتغير تلقائي حسب الخلفية، ولو مش واضح الفحص بيرفض).؛ الفريق ليه 9 أقسام وكل قسم له مدير، وفي شغل فعلي عند الاستوديو والبحث والبرمجة.\nمتوقف على: الفيديو من غير صوت لحد ما نختار خدمة تعليق صوتي.؛ المهام التقيلة (فحص المهارات والرندر) لسه بتشتغل على الـ sandbox لحد ما نجهز GitHub Actions.؛ واجهة المكتب جاهزة بس مش منشورة، مستنية موافقتك.",
+  "open_questions": 3
+ },
+ "meetings": [
+  {
+   "id": "daily-2026-11-28",
+   "kind": "daily",
+   "date": "2026-11-28",
+   "topic": "الاجتماع اليومي",
+   "summary": "آخر ملخص محفوظ يوم 2026-11-28:\nتم: بوت المدير العام شغال 24 ساعة على Cloudflare ومبقاش معتمد على الـ sandbox.؛ ستوديو الفيديو بقى يشتغل من الفكرة للفيديو: سيناريو، فحص تلقائي، ترجمة مكتوبة، ورندر. بس لسه محتاج قارئ عربي وعالم يراجعوا قبل أي نشر.؛ اتحل مشكلة وضوح الكلام على الفيديو (لون الخط بيتغير تلقائي حسب الخلفية، ولو مش واضح الفحص بيرفض).؛ الفريق ليه 9 أقسام وكل قسم له مدير، وفي شغل فعلي عند الاستوديو والبحث والبرمجة.\nمتوقف على: الفيديو من غير صوت لحد ما نختار خدمة تعليق صوتي.؛ المهام التقيلة (فحص المهارات والرندر) لسه بتشتغل على الـ sandbox لحد ما نجهز GitHub Actions.؛ واجهة المكتب جاهزة بس مش منشورة، مستنية موافقتك.",
+   "status": "done",
+   "emergency": false
+  },
+  {
+   "id": "em-example",
+   "kind": "emergency",
+   "date": "2026-12-04T06:41:21+00:00",
+   "topic": "مثال: مراجعة حلقة الأسبوع",
+   "duration_min": 100000,
+   "summary": "ده ملف مثال لشكل القاعة وقت اجتماع طارئ — مش اجتماع حقيقي.",
+   "status": "active",
+   "emergency": true
+  }
+ ],
+ "departments": [
+  {
+   "id": "studio",
+   "name": "الاستوديو",
+   "manager": "المخرج الإبداعي",
+   "staff_count": 10,
+   "built": true,
+   "status_note": "v1 roles exist",
+   "activity": "idle",
+   "last_result": "آخر خطوة: hr — ok",
+   "last_event": "2026-12-02T18:39:55+00:00",
+   "color": "#ec4899"
+  },
+  {
+   "id": "linguistic_religious",
+   "name": "المراجعة اللغوية والشرعية",
+   "manager": "المراجع اللغوي",
+   "staff_count": 2,
+   "built": true,
+   "status_note": "v1 roles exist",
+   "activity": "idle",
+   "last_result": "لا نشاط مسجل حديثًا.",
+   "last_event": null,
+   "color": "#a855f7"
+  },
+  {
+   "id": "rnd",
+   "name": "البحث والتطوير",
+   "manager": "الباحث الرئيسي",
+   "staff_count": 3,
+   "built": true,
+   "status_note": "researcher + scout job built; tested live",
+   "activity": "idle",
+   "last_result": "لا نشاط مسجل حديثًا.",
+   "last_event": null,
+   "color": "#22c55e"
+  },
+  {
+   "id": "programming",
+   "name": "البرمجة",
+   "manager": "قائد الفريق التقني",
+   "staff_count": 11,
+   "built": true,
+   "status_note": "v1 roles exist",
+   "activity": "idle",
+   "last_result": "تذكرة قسم البرمجة: 8 جولة — النتيجة: إعادة عمل",
+   "last_event": "2026-12-04T07:06:14+04:00",
+   "color": "#3b82f6"
+  },
+  {
+   "id": "publishing_media",
+   "name": "النشر والميديا",
+   "manager": "مسؤول النشر",
+   "staff_count": 2,
+   "built": true,
+   "status_note": "publisher exists",
+   "activity": "idle",
+   "last_result": "لا نشاط مسجل حديثًا.",
+   "last_event": null,
+   "color": "#f97316"
+  },
+  {
+   "id": "legal_compliance",
+   "name": "القانوني والامتثال",
+   "manager": "مسؤول الامتثال",
+   "staff_count": 1,
+   "built": true,
+   "status_note": "compliance exists",
+   "activity": "idle",
+   "last_result": "لا نشاط مسجل حديثًا.",
+   "last_event": null,
+   "color": "#94a3b8"
+  },
+  {
+   "id": "accounting",
+   "name": "المحاسبة",
+   "manager": "المحاسب",
+   "staff_count": 1,
+   "built": true,
+   "status_note": "not built",
+   "activity": "idle",
+   "last_result": "لا نشاط مسجل حديثًا.",
+   "last_event": null,
+   "color": "#eab308"
+  },
+  {
+   "id": "hr",
+   "name": "الموارد البشرية",
+   "manager": "مدير الموارد البشرية",
+   "staff_count": 1,
+   "built": true,
+   "status_note": "not built",
+   "activity": "idle",
+   "last_result": "لا نشاط مسجل حديثًا.",
+   "last_event": null,
+   "color": "#f43f5e"
+  },
+  {
+   "id": "sales_procurement",
+   "name": "المبيعات والمشتريات",
+   "manager": "مدير المبيعات",
+   "staff_count": 1,
+   "built": true,
+   "status_note": "not built",
+   "activity": "idle",
+   "last_result": "لا نشاط مسجل حديثًا.",
+   "last_event": null,
+   "color": "#14b8a6"
+  }
+ ],
+ "events": [
+  {
+   "id": "ev-1795967806483-0",
+   "role": "writer",
+   "task": "كتابة السيناريو",
+   "start": "2026-11-29T15:56:46+00:00",
+   "end": "2026-11-29T15:57:14+00:00",
+   "status": "done",
+   "output_summary": "draft ready",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1795967834736-1",
+   "role": "proofreader",
+   "task": "مراجعة النص والتشكيل",
+   "start": "2026-11-29T15:57:14+00:00",
+   "end": "2026-11-29T15:57:14+00:00",
+   "status": "done",
+   "output_summary": "0 errors",
+   "reviewer": {
+    "role": "proofreader",
+    "verdict": "approved",
+    "note": ""
+   },
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1795967834738-2",
+   "role": "proofreader",
+   "task": "مراجعة النص والتشكيل",
+   "start": "2026-11-29T15:57:14+00:00",
+   "end": "2026-11-29T15:58:19+00:00",
+   "status": "done",
+   "output_summary": "approved",
+   "reviewer": {
+    "role": "proofreader",
+    "verdict": "approved",
+    "note": "Missing shadda on lam in \"للَّهِ\" across scenes 3,4,5 (tts_text shows \"للهِ\").; Vocative \"بَطَلُ\" in scene 3 lacks tanween (should be \"بَطَلٌ\" or definite \"الْب"
+   },
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1795967899604-3",
+   "role": "hr",
+   "task": "حساب تقييم الفريق",
+   "start": "2026-11-29T15:58:19+00:00",
+   "end": "2026-11-29T15:58:19+00:00",
+   "status": "done",
+   "output_summary": "3 roles, 0 warnings",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": "qa: rejection_rate (7/15 rejected)",
+   "message": null
+  },
+  {
+   "id": "ev-1795968228776-0",
+   "role": "hr",
+   "task": "حساب تقييم الفريق",
+   "start": "2026-11-29T16:03:48+00:00",
+   "end": "2026-11-29T16:03:48+00:00",
+   "status": "done",
+   "output_summary": "3 roles, 0 warnings",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": "qa: rejection_rate (7/15 rejected)",
+   "message": null
+  },
+  {
+   "id": "ev-1795970971281-0",
+   "role": "voice",
+   "task": "الأصوات",
+   "start": "2026-11-29T16:49:31+00:00",
+   "end": "2026-11-29T16:49:31+00:00",
+   "status": "done",
+   "output_summary": "5 child lines queued",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796026393586-0",
+   "role": "animation",
+   "task": "التحريك",
+   "start": "2026-11-30T08:13:13+00:00",
+   "end": "2026-11-30T08:14:22+00:00",
+   "status": "done",
+   "output_summary": "/tmp/demo/out/clips/scene1.mp4 69s",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796026403133-0",
+   "role": "animation",
+   "task": "التحريك",
+   "start": "2026-11-30T08:13:23+00:00",
+   "end": "2026-11-30T08:14:40+00:00",
+   "status": "done",
+   "output_summary": "/tmp/demo/out/clips/scene1.mp4 78s",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796026462879-1",
+   "role": "qa",
+   "task": "فحص الجودة",
+   "start": "2026-11-30T08:14:22+00:00",
+   "end": "2026-11-30T08:14:33+00:00",
+   "status": "rejected",
+   "output_summary": "mouth seam flickers (abs 2.90)",
+   "reviewer": {
+    "role": "proofreader",
+    "verdict": "rejected",
+    "note": "mouth seam flickers (abs 2.90)"
+   },
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796026473025-2",
+   "role": "animation",
+   "task": "التحريك",
+   "start": "2026-11-30T08:14:33+00:00",
+   "end": null,
+   "status": "running",
+   "output_summary": "",
+   "reviewer": null,
+   "rework_of": "ev-1796026393586-0",
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796026480982-1",
+   "role": "qa",
+   "task": "فحص الجودة",
+   "start": "2026-11-30T08:14:40+00:00",
+   "end": "2026-11-30T08:14:41+00:00",
+   "status": "error",
+   "output_summary": "",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796026504573-0",
+   "role": "animation",
+   "task": "التحريك",
+   "start": "2026-11-30T08:15:04+00:00",
+   "end": "2026-11-30T08:15:41+00:00",
+   "status": "done",
+   "output_summary": "/tmp/demo/out/clips/scene1.mp4 37s",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796026541091-1",
+   "role": "qa",
+   "task": "فحص الجودة",
+   "start": "2026-11-30T08:15:41+00:00",
+   "end": "2026-11-30T08:15:45+00:00",
+   "status": "rejected",
+   "output_summary": "mouth seam flickers (abs 2.90)",
+   "reviewer": {
+    "role": "proofreader",
+    "verdict": "rejected",
+    "note": "mouth seam flickers (abs 2.90)"
+   },
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796026545797-2",
+   "role": "animation",
+   "task": "التحريك",
+   "start": "2026-11-30T08:15:45+00:00",
+   "end": "2026-11-30T08:16:22+00:00",
+   "status": "done",
+   "output_summary": "/tmp/demo/out/clips/scene1.mp4 37s",
+   "reviewer": null,
+   "rework_of": "ev-1796026504573-0",
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796026582675-3",
+   "role": "qa",
+   "task": "فحص الجودة",
+   "start": "2026-11-30T08:16:22+00:00",
+   "end": "2026-11-30T08:16:26+00:00",
+   "status": "rejected",
+   "output_summary": "mouth seam flickers (abs 2.90)",
+   "reviewer": {
+    "role": "proofreader",
+    "verdict": "rejected",
+    "note": "mouth seam flickers (abs 2.90)"
+   },
+   "rework_of": "ev-1796026541091-1",
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796026586925-4",
+   "role": "animation",
+   "task": "التحريك",
+   "start": "2026-11-30T08:16:26+00:00",
+   "end": "2026-11-30T08:17:03+00:00",
+   "status": "done",
+   "output_summary": "/tmp/demo/out/clips/scene1.mp4 36s",
+   "reviewer": null,
+   "rework_of": "ev-1796026545797-2",
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796026623176-5",
+   "role": "qa",
+   "task": "فحص الجودة",
+   "start": "2026-11-30T08:17:03+00:00",
+   "end": "2026-11-30T08:17:07+00:00",
+   "status": "rejected",
+   "output_summary": "mouth seam flickers (abs 2.90)",
+   "reviewer": {
+    "role": "proofreader",
+    "verdict": "rejected",
+    "note": "mouth seam flickers (abs 2.90)"
+   },
+   "rework_of": "ev-1796026582675-3",
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796026627349-6",
+   "role": "animation",
+   "task": "التحريك",
+   "start": "2026-11-30T08:17:07+00:00",
+   "end": "2026-11-30T08:17:07+00:00",
+   "status": "waiting_approval",
+   "output_summary": "QA failed after revisions",
+   "reviewer": null,
+   "rework_of": "ev-1796026586925-4",
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796026627349-7",
+   "role": "animation",
+   "task": "التحريك",
+   "start": "2026-11-30T08:17:07+00:00",
+   "end": "2026-11-30T08:17:37+00:00",
+   "status": "done",
+   "output_summary": "/tmp/demo/out/clips/scene2.mp4 31s",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796026657868-8",
+   "role": "qa",
+   "task": "فحص الجودة",
+   "start": "2026-11-30T08:17:37+00:00",
+   "end": "2026-11-30T08:17:41+00:00",
+   "status": "done",
+   "output_summary": "ok",
+   "reviewer": {
+    "role": "proofreader",
+    "verdict": "approved",
+    "note": ""
+   },
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796026661481-9",
+   "role": "animation",
+   "task": "التحريك",
+   "start": "2026-11-30T08:17:41+00:00",
+   "end": "2026-11-30T08:22:13+00:00",
+   "status": "done",
+   "output_summary": "/tmp/demo/out/clips/scene3.mp4 272s",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796026933653-10",
+   "role": "qa",
+   "task": "فحص الجودة",
+   "start": "2026-11-30T08:22:13+00:00",
+   "end": "2026-11-30T08:22:13+00:00",
+   "status": "rejected",
+   "output_summary": "mouth motion not following audio (corr -0.08)",
+   "reviewer": {
+    "role": "proofreader",
+    "verdict": "rejected",
+    "note": "mouth motion not following audio (corr -0.08)"
+   },
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796026933794-11",
+   "role": "animation",
+   "task": "التحريك",
+   "start": "2026-11-30T08:22:13+00:00",
+   "end": null,
+   "status": "running",
+   "output_summary": "",
+   "reviewer": null,
+   "rework_of": "ev-1796026661481-9",
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796027098220-0",
+   "role": "animation",
+   "task": "التحريك",
+   "start": "2026-11-30T08:24:58+00:00",
+   "end": "2026-11-30T08:24:58+00:00",
+   "status": "done",
+   "output_summary": "/tmp/demo/out/clips/scene1.mp4 reused",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796027098220-1",
+   "role": "qa",
+   "task": "فحص الجودة",
+   "start": "2026-11-30T08:24:58+00:00",
+   "end": "2026-11-30T08:25:02+00:00",
+   "status": "done",
+   "output_summary": "ok",
+   "reviewer": {
+    "role": "proofreader",
+    "verdict": "approved",
+    "note": ""
+   },
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796027102773-2",
+   "role": "animation",
+   "task": "التحريك",
+   "start": "2026-11-30T08:25:02+00:00",
+   "end": "2026-11-30T08:25:02+00:00",
+   "status": "done",
+   "output_summary": "/tmp/demo/out/clips/scene2.mp4 reused",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796027102773-3",
+   "role": "qa",
+   "task": "فحص الجودة",
+   "start": "2026-11-30T08:25:02+00:00",
+   "end": "2026-11-30T08:25:06+00:00",
+   "status": "done",
+   "output_summary": "ok",
+   "reviewer": {
+    "role": "proofreader",
+    "verdict": "approved",
+    "note": ""
+   },
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796027106243-4",
+   "role": "animation",
+   "task": "التحريك",
+   "start": "2026-11-30T08:25:06+00:00",
+   "end": "2026-11-30T08:25:06+00:00",
+   "status": "done",
+   "output_summary": "/tmp/demo/out/clips/scene3.mp4 reused",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796027106243-5",
+   "role": "qa",
+   "task": "فحص الجودة",
+   "start": "2026-11-30T08:25:06+00:00",
+   "end": "2026-11-30T08:25:06+00:00",
+   "status": "done",
+   "output_summary": "ok",
+   "reviewer": {
+    "role": "proofreader",
+    "verdict": "approved",
+    "note": ""
+   },
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796027124018-6",
+   "role": "sender",
+   "task": "الإرسال",
+   "start": "2026-11-30T08:25:24+00:00",
+   "end": "2026-11-30T08:25:24+00:00",
+   "status": "waiting_approval",
+   "output_summary": "staged, waiting for Ahmed",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796027124018-7",
+   "role": "hr",
+   "task": "حساب تقييم الفريق",
+   "start": "2026-11-30T08:25:24+00:00",
+   "end": "2026-11-30T08:25:24+00:00",
+   "status": "done",
+   "output_summary": "7 roles, 1 warnings",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": "qa: rejection_rate (7/15 rejected)",
+   "message": null
+  },
+  {
+   "id": "ev-1796236502351-0",
+   "role": "animation",
+   "task": "التحريك",
+   "start": "2026-12-02T18:35:02+00:00",
+   "end": null,
+   "status": "running",
+   "output_summary": "",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796236565677-0",
+   "role": "animation",
+   "task": "التحريك",
+   "start": "2026-12-02T18:36:05+00:00",
+   "end": "2026-12-02T18:37:54+00:00",
+   "status": "done",
+   "output_summary": "/tmp/ep_out/clips/scene1.mp4 108s",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796236679815-0",
+   "role": "animation",
+   "task": "التحريك",
+   "start": "2026-12-02T18:37:59+00:00",
+   "end": "2026-12-02T18:37:59+00:00",
+   "status": "done",
+   "output_summary": "/tmp/ep_out/clips/scene1.mp4 reused",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796236681375-1",
+   "role": "qa",
+   "task": "فحص الجودة",
+   "start": "2026-12-02T18:38:01+00:00",
+   "end": "2026-12-02T18:38:16+00:00",
+   "status": "done",
+   "output_summary": "ok",
+   "reviewer": {
+    "role": "proofreader",
+    "verdict": "approved",
+    "note": ""
+   },
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796236698322-2",
+   "role": "animation",
+   "task": "التحريك",
+   "start": "2026-12-02T18:38:18+00:00",
+   "end": null,
+   "status": "running",
+   "output_summary": "",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796236712771-0",
+   "role": "animation",
+   "task": "التحريك",
+   "start": "2026-12-02T18:38:32+00:00",
+   "end": "2026-12-02T18:38:32+00:00",
+   "status": "done",
+   "output_summary": "/tmp/ep_out/clips/scene1.mp4 reused",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796236714287-1",
+   "role": "qa",
+   "task": "فحص الجودة",
+   "start": "2026-12-02T18:38:34+00:00",
+   "end": "2026-12-02T18:38:48+00:00",
+   "status": "done",
+   "output_summary": "ok",
+   "reviewer": {
+    "role": "proofreader",
+    "verdict": "approved",
+    "note": ""
+   },
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796236730390-2",
+   "role": "animation",
+   "task": "التحريك",
+   "start": "2026-12-02T18:38:50+00:00",
+   "end": null,
+   "status": "running",
+   "output_summary": "",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796236737508-0",
+   "role": "qa",
+   "task": "فحص الجودة",
+   "start": "2026-12-02T18:38:57+00:00",
+   "end": "2026-12-02T18:38:57+00:00",
+   "status": "rejected",
+   "output_summary": "4 subtitle events, 2 errors, 0 warnings",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796236748616-0",
+   "role": "qa",
+   "task": "فحص الجودة",
+   "start": "2026-12-02T18:39:08+00:00",
+   "end": "2026-12-02T18:39:08+00:00",
+   "status": "rejected",
+   "output_summary": "6 subtitle events, 1 errors, 0 warnings",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796236763881-0",
+   "role": "qa",
+   "task": "فحص الجودة",
+   "start": "2026-12-02T18:39:23+00:00",
+   "end": "2026-12-02T18:39:23+00:00",
+   "status": "done",
+   "output_summary": "7 subtitle events, 0 errors, 0 warnings",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796236793987-1",
+   "role": "sender",
+   "task": "الإرسال",
+   "start": "2026-12-02T18:39:53+00:00",
+   "end": "2026-12-02T18:39:53+00:00",
+   "status": "waiting_approval",
+   "output_summary": "staged, waiting for Ahmed",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": null,
+   "message": null
+  },
+  {
+   "id": "ev-1796236795533-2",
+   "role": "hr",
+   "task": "حساب تقييم الفريق",
+   "start": "2026-12-02T18:39:55+00:00",
+   "end": "2026-12-02T18:39:55+00:00",
+   "status": "done",
+   "output_summary": "7 roles, 1 warnings",
+   "reviewer": null,
+   "rework_of": null,
+   "hr_note": "qa: rejection_rate (7/15 rejected)",
+   "message": null
+  }
+ ],
+ "roles": [
+  {
+   "role": "writer",
+   "label": "writer",
+   "status": "partial",
+   "detail": "code done; needs model keys (llm.py); 2 revisions then escalate"
+  },
+  {
+   "role": "proofreader",
+   "label": "reviewer: Arabic proofreader + Islamic checker (content checks, never a ruling)",
+   "status": "implemented",
+   "detail": "code validators + different-model review inside writer"
+  },
+  {
+   "role": "voice",
+   "label": "voice",
+   "status": "partial",
+   "detail": "locked voices; children run as a job on the GitHub runner, narrator via Gemini TTS"
+  },
+  {
+   "role": "character",
+   "label": "character / image (3D)",
+   "status": "partial",
+   "detail": "procedural Blender toon character, crude; no girl or kids' likeness in 3D"
+  },
+  {
+   "role": "sub_qa",
+   "label": "subtitle QA gate",
+   "status": "working",
+   "detail": "runs before montage in pipeline.subtitle_gate; blocks on errors"
+  },
+  {
+   "role": "ffmpeg_recipes",
+   "label": "ffmpeg recipes (loudnorm etc.)",
+   "status": "working",
+   "detail": "editor output loudnorm EBU R128"
+  },
+  {
+   "role": "scout",
+   "label": "R&D scout job",
+   "status": "working",
+   "detail": "GitHub search, live verify, text vet, SkillSpector; never installs"
+  },
+  {
+   "role": "ig_tools",
+   "label": "Instagram draft tools (Arabic)",
+   "status": "working",
+   "detail": "hook score, caption lint, weekly plan; drafts only"
+  },
+  {
+   "role": "image3d_artist",
+   "label": "3D image artist (stills)",
+   "status": "partial",
+   "detail": "Blender Cycles 1080p strips, hair+feather instances, Poly Haven CC0 HDRI/texture, armature pose, DOF; own numeric review gate review3d.py; first still: hen portrait"
+  },
+  {
+   "role": "team_cards",
+   "label": "employee cards + staggered schedule + fixed-name deliverables",
+   "status": "working",
+   "detail": "office tab الفريق; deliverables.guard stops repeats; live only for scout/security/QA gate, rest planned"
+  },
+  {
+   "role": "character_gen",
+   "label": "character generator (3D, self-correcting)",
+   "status": "partial",
+   "detail": "MPFB (CC0 assets) + own Blender shaders; loop of render/measure/adjust vs reference photos, max 14 iterations; stylised, not photoreal, not the kids' likeness"
+  },
+  {
+   "role": "reviewer_gen",
+   "label": "reviewer: generated-character checks",
+   "status": "implemented",
+   "detail": "independent detector + rule checks (face, symmetry, proportion, skin, boy outfit rules, girl hijab, bare skin); content-agnostic, not a ruling"
+  },
+  {
+   "role": "animation",
+   "label": "animation",
+   "status": "implemented",
+   "detail": "two backends: real-frame bank (kids footage), 3D toon; limits: 24 fps source, 66/26 distinct frames"
+  },
+  {
+   "role": "qa",
+   "label": "QA",
+   "status": "implemented",
+   "detail": "structural + face/sync/camera/seam/headwear checks; 3D gets motion-sync only"
+  },
+  {
+   "role": "assembly",
+   "label": "editor",
+   "status": "partial",
+   "detail": "ffmpeg cards + clips + subtitles; no transitions, no music"
+  },
+  {
+   "role": "hr",
+   "label": "HR",
+   "status": "implemented",
+   "detail": "stats and warnings from events"
+  },
+  {
+   "role": "sender",
+   "label": "sender",
+   "status": "stub",
+   "detail": "stages for approval only; publishing intentionally not implemented"
+  },
+  {
+   "role": "director",
+   "label": "director",
+   "status": "none",
+   "detail": "no code; the pipeline function plays this part"
+  }
+ ]
+}
