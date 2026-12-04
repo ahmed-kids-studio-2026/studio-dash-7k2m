@@ -1,6 +1,121 @@
 {
- "schema": 1,
- "updated": "2026-12-02T22:39:55+04:00",
+ "schema": 2,
+ "updated": "2026-12-04T10:26:07+04:00",
+ "gm": {
+  "when": "2026-11-28",
+  "text": "آخر ملخص محفوظ يوم 2026-11-28:\nتم: بوت المدير العام شغال 24 ساعة على Cloudflare ومبقاش معتمد على الـ sandbox.؛ ستوديو الفيديو بقى يشتغل من الفكرة للفيديو: سيناريو، فحص تلقائي، ترجمة مكتوبة، ورندر. بس لسه محتاج قارئ عربي وعالم يراجعوا قبل أي نشر.؛ اتحل مشكلة وضوح الكلام على الفيديو (لون الخط بيتغير تلقائي حسب الخلفية، ولو مش واضح الفحص بيرفض).؛ الفريق ليه 9 أقسام وكل قسم له مدير، وفي شغل فعلي عند الاستوديو والبحث والبرمجة.\nمتوقف على: الفيديو من غير صوت لحد ما نختار خدمة تعليق صوتي.؛ المهام التقيلة (فحص المهارات والرندر) لسه بتشتغل على الـ sandbox لحد ما نجهز GitHub Actions.؛ واجهة المكتب جاهزة بس مش منشورة، مستنية موافقتك.",
+  "open_questions": 3
+ },
+ "departments": [
+  {
+   "id": "studio",
+   "name": "الاستوديو",
+   "manager": "المخرج الإبداعي",
+   "staff_count": 10,
+   "built": true,
+   "status_note": "v1 roles exist",
+   "activity": "idle",
+   "last_result": "آخر خطوة: hr — ok",
+   "last_event": "2026-12-02T18:39:55+00:00",
+   "color": "#ec4899"
+  },
+  {
+   "id": "linguistic_religious",
+   "name": "المراجعة اللغوية والشرعية",
+   "manager": "المراجع اللغوي",
+   "staff_count": 2,
+   "built": true,
+   "status_note": "v1 roles exist",
+   "activity": "idle",
+   "last_result": "لا نشاط مسجل حديثًا.",
+   "last_event": null,
+   "color": "#a855f7"
+  },
+  {
+   "id": "rnd",
+   "name": "البحث والتطوير",
+   "manager": "الباحث الرئيسي",
+   "staff_count": 3,
+   "built": true,
+   "status_note": "researcher + scout job built; tested live",
+   "activity": "idle",
+   "last_result": "لا نشاط مسجل حديثًا.",
+   "last_event": null,
+   "color": "#22c55e"
+  },
+  {
+   "id": "programming",
+   "name": "البرمجة",
+   "manager": "قائد الفريق التقني",
+   "staff_count": 11,
+   "built": true,
+   "status_note": "v1 roles exist",
+   "activity": "idle",
+   "last_result": "تذكرة قسم البرمجة: 8 جولة — النتيجة: إعادة عمل",
+   "last_event": "2026-12-04T07:06:14+04:00",
+   "color": "#3b82f6"
+  },
+  {
+   "id": "publishing_media",
+   "name": "النشر والميديا",
+   "manager": "مسؤول النشر",
+   "staff_count": 2,
+   "built": true,
+   "status_note": "publisher exists",
+   "activity": "idle",
+   "last_result": "لا نشاط مسجل حديثًا.",
+   "last_event": null,
+   "color": "#f97316"
+  },
+  {
+   "id": "legal_compliance",
+   "name": "القانوني والامتثال",
+   "manager": "مسؤول الامتثال",
+   "staff_count": 1,
+   "built": true,
+   "status_note": "compliance exists",
+   "activity": "idle",
+   "last_result": "لا نشاط مسجل حديثًا.",
+   "last_event": null,
+   "color": "#94a3b8"
+  },
+  {
+   "id": "accounting",
+   "name": "المحاسبة",
+   "manager": "المحاسب",
+   "staff_count": 1,
+   "built": true,
+   "status_note": "not built",
+   "activity": "idle",
+   "last_result": "لا نشاط مسجل حديثًا.",
+   "last_event": null,
+   "color": "#eab308"
+  },
+  {
+   "id": "hr",
+   "name": "الموارد البشرية",
+   "manager": "مدير الموارد البشرية",
+   "staff_count": 1,
+   "built": true,
+   "status_note": "not built",
+   "activity": "idle",
+   "last_result": "لا نشاط مسجل حديثًا.",
+   "last_event": null,
+   "color": "#f43f5e"
+  },
+  {
+   "id": "sales_procurement",
+   "name": "المبيعات والمشتريات",
+   "manager": "مدير المبيعات",
+   "staff_count": 1,
+   "built": true,
+   "status_note": "not built",
+   "activity": "idle",
+   "last_result": "لا نشاط مسجل حديثًا.",
+   "last_event": null,
+   "color": "#14b8a6"
+  }
+ ],
  "events": [
   {
    "id": "ev-1795967806483-0",
@@ -651,6 +766,42 @@
    "label": "character / image (3D)",
    "status": "partial",
    "detail": "procedural Blender toon character, crude; no girl or kids' likeness in 3D"
+  },
+  {
+   "role": "sub_qa",
+   "label": "subtitle QA gate",
+   "status": "working",
+   "detail": "runs before montage in pipeline.subtitle_gate; blocks on errors"
+  },
+  {
+   "role": "ffmpeg_recipes",
+   "label": "ffmpeg recipes (loudnorm etc.)",
+   "status": "working",
+   "detail": "editor output loudnorm EBU R128"
+  },
+  {
+   "role": "scout",
+   "label": "R&D scout job",
+   "status": "working",
+   "detail": "GitHub search, live verify, text vet, SkillSpector; never installs"
+  },
+  {
+   "role": "ig_tools",
+   "label": "Instagram draft tools (Arabic)",
+   "status": "working",
+   "detail": "hook score, caption lint, weekly plan; drafts only"
+  },
+  {
+   "role": "image3d_artist",
+   "label": "3D image artist (stills)",
+   "status": "partial",
+   "detail": "Blender Cycles 1080p strips, hair+feather instances, Poly Haven CC0 HDRI/texture, armature pose, DOF; own numeric review gate review3d.py; first still: hen portrait"
+  },
+  {
+   "role": "team_cards",
+   "label": "employee cards + staggered schedule + fixed-name deliverables",
+   "status": "working",
+   "detail": "office tab الفريق; deliverables.guard stops repeats; live only for scout/security/QA gate, rest planned"
   },
   {
    "role": "character_gen",

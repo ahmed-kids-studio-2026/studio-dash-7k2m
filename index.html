@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>مكتب استوديو الأولاد</title>
+<title>شركة أحمد — المكتب العام</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#1a1530;color:#f3eeff;font-family:"Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.5}
@@ -43,16 +43,31 @@ footer{padding:12px;font-size:12px;color:#b9aee6;text-align:center}
 <body>
 <div class="demo" id="banner">صفحة عرض فقط. بتقرأ ملف events.json اللي الفريق بيكتبه. مفيش حركة أو كلام مصطنع: لو السجل فاضي الكل واقف.</div>
 <header>
-<h1>🎬 مكتب استوديو الأولاد</h1>
+<h1>🏢 شركة أحمد — المكتب العام</h1>
 <nav id="nav">
-<button data-t="office" class="on">المكتب</button>
+<button data-t="company" class="on">المكتب العام</button>
+<button data-t="office">مكتب الاستوديو</button>
+<button data-t="depts">الأقسام</button>
+<button data-t="gm">ملخص المدير العام</button>
 <button data-t="meet">الاجتماع اليومي</button>
 <button data-t="board">لوحة المهام</button>
 <button data-t="audit">سجل التدقيق</button>
 </nav>
 </header>
 <main>
-<section id="t-office">
+<section id="t-company">
+<div class="grid">
+<div>
+<div class="scroll"><div class="stage" id="stage2"><canvas id="cv2" width="480" height="300"></canvas></div></div>
+<div class="tools"><span><span class="tag run">قسم شغال</span> <span class="tag idle">واقف</span> <span class="tag wait">لسه متبنيش</span></span></div>
+</div>
+<div><div class="box" id="cinfo"><h2>اضغط على قسم</h2><p style="font-size:14px;color:#b9aee6">المدير بيتحرك لما قسمه بيشتغل فعلًا (من السجل). الواقف بيقف أو يروح يعمل شاي.</p></div></div>
+</div>
+</section>
+<section id="t-depts" class="hide"><div class="box"><h2>الأقسام التسعة</h2><div id="deptcards" class="cols"></div></div></section>
+<section id="t-gm" class="hide"><div class="box"><h2>ملخص المدير العام اليومي</h2><div id="gmsum"></div></div>
+<div class="box" style="margin-top:12px"><h2>آخر نشاط مسجل في الأقسام</h2><div id="actlog" class="log"></div></div></section>
+<section id="t-office" class="hide">
 <div class="grid">
 <div>
 <div class="scroll"><div class="stage" id="stage"><canvas id="cv" width="480" height="244"></canvas></div></div>
@@ -180,12 +195,96 @@ cv.addEventListener('click',ev=>{const b=cv.getBoundingClientRect(),x=(ev.client
  if(y>8&&y<58&&x>8&&x<470){selRoom='dir';sel=null;showRoom('dir');return}
  for(const r of R){const p=RR[r.id];if(x>=p.x&&x<=p.x+RW&&y>=p.y&&y<=p.y+RH){selRoom=r.id;sel=null;showRoom(r.id);return}}});
 document.getElementById('spd').onclick=function(){speed=speed===1?2:speed===2?4:1;this.textContent='سرعة ×'+speed};
-document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));['office','meet','board','audit'].forEach(t=>document.getElementById('t-'+t).classList.toggle('hide',t!==b.dataset.t))});
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));['company','office','depts','gm','meet','board','audit'].forEach(t=>document.getElementById('t-'+t).classList.toggle('hide',t!==b.dataset.t))});
 // load log (same folder). ?src=file only for local tests of the schema.
 const q=new URLSearchParams(location.search).get('src');if(q&&/^[\w.\-]+\.json$/.test(q))srcName=q;
 async function load(){try{const r=await fetch(srcName+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;LOG=await r.json();if(!Array.isArray(LOG.events))LOG.events=[]}catch(e){LOG={events:[]}}
  loaded=true;stale=!!LOG.updated&&(Date.now()-ts(LOG.updated)>15*60000)&&!/example/.test(srcName);apply();bubbles()}
 load();setInterval(load,10000);
+
+
+// ===== company floor (schema 2) =====
+const CD=()=> (LOG.departments||[]);
+const cvs2=document.getElementById('cv2');
+const g2=cvs2.getContext('2d');
+const W2=480,H2=300,RX2=[8,167,326],RY2=[8,100,192],RW2=146,RH2=80;
+let CM=[],ctime=0,selD=null;
+function initCompany(){
+ CM=CD().map((d,i)=>{const rx=RX2[i%3],ry=RY2[(i/3)|0];
+  return{d,rx,ry,px:rx+RW2/2,py:ry+48,mode:'stand',mt:1+Math.random()*3,dir:1,tea:false,bub:0};});
+}
+function r2(x,y,w,h,c){g2.fillStyle=c;g2.fillRect(Math.round(x),Math.round(y),w,h)}
+function floor2(x,y,w,h,a,b){for(let i=0;i<w;i+=8)for(let j=0;j<h;j+=8)r2(x+i,y+j,8,8,((i+j)/8)%2?a:b)}
+function cdesk(x,y,on,blink){r2(x-14,y+14,28,7,'#92400e');r2(x-14,y+21,3,5,'#6b2f0a');r2(x+11,y+21,3,5,'#6b2f0a');
+ r2(x-6,y+6,12,9,'#111');r2(x-5,y+7,10,6,on?(blink?'#7dd3fc':'#38bdf8'):'#334155');r2(x-1,y+15,2,2,'#111')}
+function cperson(m){const x=Math.round(m.px),y=Math.round(m.py);
+ const stc=m.d.activity==='running'?'#4ade80':'#a3a3a3';
+ r2(x-4,y-14,9,4,'#3b2314');r2(x-4,y-11,9,7,'#f2c9a0');r2(x-2,y-9,1,1,'#222');r2(x+2,y-9,1,1,'#222');
+ r2(x-5,y-4,11,8,m.d.color);r2(x-4,y+4,3,5,'#1e1b4b');r2(x+1,y+4,3,5,'#1e1b4b');
+ if(m.mode==='work'&&Math.floor(ctime*6)%2)r2(x-6,y-1,2,2,'#f2c9a0');
+ r2(x-2,y-19,5,4,stc);r2(x-2,y-19,5,1,'#fff6')}
+function tea(x,y){r2(x-6,y-8,12,10,'#6b2f0a');r2(x-4,y-12,8,5,'#e5e7eb');r2(x+4,y-11,3,3,'#e5e7eb')}
+function drawCompany(){
+ r2(0,0,W2,H2,'#14102a');
+ CD().forEach((d,i)=>{const rx=RX2[i%3],ry=RY2[(i/3)|0];
+  if(d.built){floor2(rx,ry,RW2,RH2,'#2a2150','#322759');r2(rx,ry,RW2,14,d.color);}
+  else{g2.strokeStyle='#3d3270';g2.setLineDash([4,3]);g2.strokeRect(rx+1,ry+1,RW2-2,RH2-2);g2.setLineDash([]);
+   g2.fillStyle='#6d6488';g2.font='9px Tahoma';g2.textAlign='center';g2.fillText('قريبًا',rx+RW2/2,ry+RH2/2+12);}
+  g2.fillStyle='#fff';g2.font='bold 10px Tahoma';g2.textAlign='center';g2.fillText(d.name,rx+RW2/2,ry+11);
+  if(selD===d.id){g2.strokeStyle='#ffcb2f';g2.lineWidth=2;g2.strokeRect(rx+1,ry+1,RW2-2,RH2-2)}});
+ r2(8,282,464,14,'#241d45');g2.fillStyle='#b9aee6';g2.font='9px Tahoma';g2.textAlign='left';g2.fillText('ركن الشاي',12,292);
+ tea(60,292);
+ CM.forEach(m=>{if(!m.d.built)return;
+  if(m.mode==='work')cdesk(m.rx+RW2/2,m.ry+40,true,Math.floor(ctime*3)%2);
+  cperson(m);
+  if(m.bub>0){const t=m.mode==='work'?(m.d.last_result||'').slice(0,40):'☕';
+   g2.fillStyle='#fffdf0';g2.strokeStyle='#333';const bw=Math.max(30,t.length*5);
+   const bx=Math.min(Math.max(m.px-bw/2,4),W2-bw-4);
+   g2.fillRect(bx,m.py-40,bw,14);g2.strokeRect(bx,m.py-40,bw,14);
+   g2.fillStyle='#222';g2.font='8px Tahoma';g2.textAlign='center';g2.fillText(t,bx+bw/2,m.py-30);}});
+}
+function stepCompany(dt){ctime+=dt;
+ CM.forEach(m=>{if(!m.d.built)return;
+  const running=m.d.activity==='running'&&!stale;
+  if(running&&m.mode!=='work'){m.mode='work';m.mt=2}
+  if(!running&&m.mode==='work'){m.mode='stand';m.mt=2}
+  m.mt-=dt;
+  if(m.mode==='work'){ // pace between desk and door
+   m.px+=m.dir*22*dt;
+   const lo=m.rx+20,hi=m.rx+RW2-20;
+   if(m.px>hi){m.px=hi;m.dir=-1}if(m.px<lo){m.px=lo;m.dir=1}
+   m.bub=Math.max(0,m.bub-dt);if(m.mt<=0){m.mt=2+Math.random()*2;m.bub=2.5}}
+  else if(m.mode==='stand'){m.px+= (m.rx+RW2/2-m.px)*dt*2;
+   if(m.mt<=0){if(Math.random()<.5){m.mode='tea';m.tx=60+Math.random()*380;m.ty=288}else{m.mt=2+Math.random()*3}}}
+  else if(m.mode==='tea'){
+   const dx=m.tx-m.px,dy=m.ty-m.py,dl=Math.hypot(dx,dy);
+   if(dl>3){m.px+=dx/dl*30*dt;m.py+=dy/dl*30*dt}
+   else{m.bub=2;m.mt-=dt*2;if(m.mt<=-3){m.mode='stand';m.mt=3+Math.random()*3;m.bub=0}}}});
+ drawCompany()}
+function showDept(id){selD=id;const d=CD().find(x=>x.id===id);if(!d)return;
+ document.getElementById('cinfo').innerHTML='<h2>'+esc(d.name)+'</h2>'
+ +'<span class="tag '+(d.activity==='running'?'run':'idle')+'">'+(d.activity==='running'?'شغال':'واقف')+'</span> '
+ +(d.built?'':'<span class="tag wait">لسه متبنيش</span>')
+ +'<div class="card" style="margin-top:8px"><b>المدير:</b> '+esc(d.manager)+'<br><b>الفريق:</b> '+d.staff_count+'<br><b>الحالة:</b> '+esc(d.status_note||'')+'</div>'
+ +'<div class="card"><b>آخر نتيجة:</b> '+esc(d.last_result||'لا يوجد')+(d.last_event?'<br><small>'+esc(fmt(d.last_event)):'')+'</small></div>'}
+cvs2.addEventListener('click',ev=>{const b=cvs2.getBoundingClientRect(),x=(ev.clientX-b.left)/b.width*W2,y=(ev.clientY-b.top)/b.height*H2;
+ CD().forEach((d,i)=>{const rx=RX2[i%3],ry=RY2[(i/3)|0];if(x>=rx&&x<=rx+RW2&&y>=ry&&y<=ry+RH2)showDept(d.id)})});
+function renderCompany(){
+ const ds=CD();
+ document.getElementById('deptcards').innerHTML=ds.map(d=>'<div class="card" style="border-inline-start:4px solid '+d.color+'"><b>'+esc(d.name)+'</b> <span class="tag '+(d.activity==='running'?'run':'idle')+'">'+(d.activity==='running'?'شغال':'واقف')+'</span>'+(d.built?'':' <span class="tag wait">قريبًا</span>')+'<br><small>المدير: '+esc(d.manager)+' · فريق '+d.staff_count+'</small><br>'+esc(d.last_result||'')+'</div>').join('');
+ const gm=LOG.gm||{text:'لا يوجد ملخص.'};
+ document.getElementById('gmsum').innerHTML='<div class="card">'+esc(gm.text||'').replace(/\n/g,'<br>')+'</div>';
+ const acts=ds.filter(d=>d.last_event).sort((a,b)=>(b.last_event||'').localeCompare(a.last_event||''));
+ document.getElementById('actlog').innerHTML=(acts.map(d=>'<div><small>'+fmt(d.last_event)+'</small><b>'+esc(d.name)+':</b> '+esc(d.last_result)+'</div>').join('')||'<div style="color:#b9aee6">لا نشاط مسجل.</div>');
+}
+// hook company rendering + animation into the main loop
+const _apply0=apply;apply=function(){_apply0();renderCompany()};
+let _last2=performance.now();
+function tick(){const n=performance.now();stepCompany(Math.min(.05,(n-_last2)/1000));_last2=n;requestAnimationFrame(tick)}
+initCompany();
+const _load0=load;load=async function(){await _load0();if(!CM.length||CM.length!==CD().length)initCompany();renderCompany()};
+tick();
+
 </script>
 </body>
 </html>
