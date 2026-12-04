@@ -227,6 +227,7 @@ function cdesk(x,y,on,blink){r2(x-14,y+14,28,7,'#92400e');r2(x-14,y+21,3,5,'#6b2
  r2(x-3,y+20,2,2,'#475569')}
 function croom(d,rx,ry){
  floor2(rx,ry,RW2,RH2,'#2a2150','#322759');
+ r2(rx,ry+RH2-4,RW2,4,'#00000022');
  r2(rx,ry,RW2,14,d.color);r2(rx,ry+14,RW2,2,'#00000055');
  g2.strokeStyle='#0d0a1f';g2.lineWidth=2;g2.strokeRect(rx+1,ry+1,RW2-2,RH2-2);
  g2.fillStyle='#fff';g2.font='bold 10px Tahoma';g2.textAlign='center';g2.fillText(d.name,rx+RW2/2,ry+11);
@@ -236,6 +237,7 @@ function croom(d,rx,ry){
  r2(rx+8,ry+RH2-16,5,8,'#16a34a');r2(rx+9,ry+RH2-9,3,6,'#92400e');
  r2(rx+RW2-13,ry+RH2-15,4,7,'#15803d');r2(rx+RW2-12,ry+RH2-9,2,5,'#92400e')}
 function cperson(m){const x=Math.round(m.px),y=Math.round(m.py);
+ g2.globalAlpha=.3;r2(x-5,y+9,11,3,'#000');g2.globalAlpha=1;
  const stc=m.d.activity==='running'&&!stale?'#4ade80':(m.mode==='sit'||m.mode==='tomeet')?'#0ea5e9':'#a3a3a3';
  r2(x-4,y-14,9,4,m.hair);r2(x-4,y-11,9,7,'#f2c9a0');r2(x-2,y-9,1,1,'#222');r2(x+2,y-9,1,1,'#222');
  r2(x-5,y-4,11,8,m.d.color);
@@ -246,9 +248,12 @@ function tea(x,y){r2(x-6,y-8,12,10,'#6b2f0a');r2(x-4,y-12,8,5,'#e5e7eb');r2(x+4,
 function drawConf(){
  const{x,y,w,h}=CONF;
  floor2(x,y,w,h,'#2e2456','#372a64');
+ r2(x,y+h-4,w,4,'#00000022');
  r2(x,y,w,14,'#0ea5e9');r2(x,y+14,w,2,'#00000055');
  g2.strokeStyle='#0d0a1f';g2.lineWidth=2;g2.strokeRect(x+1,y+1,w-2,h-2);
- g2.fillStyle='#fff';g2.font='bold 10px Tahoma';g2.textAlign='center';g2.fillText('قاعة الاجتماعات',x+w/2,y+11);
+ const am0=activeMeet();
+ g2.fillStyle='#fff';g2.font='bold 10px Tahoma';g2.textAlign='center';
+ g2.fillText(am0?((am0.emergency?'⚠ اجتماع طارئ: ':'اجتماع شغال: ')+(am0.topic||'')):'قاعة الاجتماعات',x+w/2,y+11,w-12);
  r2(x+6,y+20,12,52,'#6b2f0a');
  for(let i=0;i<4;i++)r2(x+8,y+24+i*12,8,8,['#a855f7','#22c55e','#eab308','#f97316'][i%4]);
  const cx=x+w/2-10,ty=y+32;
@@ -264,13 +269,14 @@ function drawConf(){
 function drawTea(){
  const{x,y,w,h}=TEA;
  floor2(x,y,w,h,'#2a2150','#322759');
+ r2(x,y+h-4,w,4,'#00000022');
  r2(x,y,w,14,'#f59e0b');g2.strokeStyle='#0d0a1f';g2.lineWidth=2;g2.strokeRect(x+1,y+1,w-2,h-2);
  g2.fillStyle='#fff';g2.font='bold 9px Tahoma';g2.textAlign='center';g2.fillText('ركن الشاي',x+w/2,y+11);
  r2(x+8,y+32,w-16,6,'#92400e');
  r2(x+12,y+24,6,8,'#e5e7eb');r2(x+22,y+26,5,6,'#f87171');r2(x+31,y+25,6,7,'#60a5fa');
  tea(x+w/2,y+h-14)}
 function drawCompany(){
- r2(0,0,W2,H2,'#14102a');
+ floor2(0,0,W2,H2,'#1b1536','#201943');
  CD().forEach((d,i)=>{const rx=RX2[i%3],ry=RY2[(i/3)|0];
   if(d.built)croom(d,rx,ry);
   else{floor2(rx,ry,RW2,RH2,'#231c46','#282052');
@@ -280,15 +286,16 @@ function drawCompany(){
    g2.fillStyle='#b9aee6';g2.font='9px Tahoma';g2.fillText('قريبًا',rx+RW2/2,ry+RH2/2+8)}
   if(selD===d.id){g2.strokeStyle='#ffcb2f';g2.lineWidth=2;g2.strokeRect(rx+1,ry+1,RW2-2,RH2-2)}});
  drawConf();drawTea();
- [...CM].sort((a,b)=>a.py-b.py).forEach(m=>{if(!m.d.built)return;
-  cperson(m);
-  if(m.bub>0){const am=activeMeet();
-   const t=m.mode==='sit'?('🗣 '+((am&&am.topic)||'')).slice(0,32):m.mode==='work'?(m.d.last_result||'').slice(0,40):'☕';
-   if(!t)return;
-   g2.fillStyle='#fffdf0';g2.strokeStyle='#333';const bw=Math.max(30,t.length*5.2);
-   const bx=Math.min(Math.max(m.px-bw/2,4),W2-bw-4);
-   g2.fillRect(bx,m.py-40,bw,14);g2.strokeRect(bx,m.py-40,bw,14);
-   g2.fillStyle='#222';g2.font='8px Tahoma';g2.textAlign='center';g2.fillText(t,bx+bw/2,m.py-30)}});
+ [...CM].sort((a,b)=>a.py-b.py).forEach(m=>{if(m.d.built)cperson(m)});
+ const cands=CM.filter(m=>m.d.built&&m.bub>0&&m.mode!=='sit'&&m.mode!=='tomeet');
+ if(cands.length){const m=cands[Math.floor(ctime/2.5)%cands.length];
+  const t=m.mode==='work'?(m.d.last_result||'').slice(0,36):'☕';
+  g2.font='8px Tahoma';const bw=Math.max(26,t.length*5.2);
+  const bx=Math.min(Math.max(m.px-bw/2,4),W2-bw-4);
+  let by=m.py-40;const rt=m.mode==='tea'?TEA.y:m.ry;
+  if(by<rt+16)by=m.py+12;if(by>H2-16)by=H2-16;
+  g2.fillStyle='#fffdf0';g2.strokeStyle='#333';g2.fillRect(bx,by,bw,13);g2.strokeRect(bx,by,bw,13);
+  g2.fillStyle='#222';g2.textAlign='center';g2.fillText(t,bx+bw/2,by+10)}
 }
 function stepCompany(dt){ctime+=dt;
  const am=activeMeet();
